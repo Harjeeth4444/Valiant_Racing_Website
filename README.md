@@ -33,8 +33,7 @@ Each page (`team.html`, ...) is a thin shell. When it loads, it runs these scrip
 - **Carbon fibre:** a tiny woven SVG tile repeated on `body::before`, with a purple and gold glow. `body::after` is a light band whose position follows the scroll (`--sx`).
 - **Liquid glass:** `.card`, `.logo`, `.nav`, `.btn` use a translucent gradient, `backdrop-filter: blur`, and bright inner edges. A highlight follows the cursor (`--mx`, `--my`).
 - **Scroll reveals:** `effects.js` adds the class `rv` to elements, then `shown` when they scroll into view, which plays the `rvIn` animation. Nothing is hidden if JavaScript fails.
-- **CNC sparks:** one canvas (`#sparks`). `emit(x, y, count)` throws sparks. They stream from the tip of the logo, burst at the end of each heading stripe and fly on button clicks.
-- **Logo emblem:** `logo.png` in the Home hero floats, tilts towards the cursor, has a light band sweeping over it and a turning dial behind it (the `.emblem` rules at the bottom of `styles.css`). To change the logo, replace `logo.png` with a PNG that has a transparent background. The same file is the nav logo and the browser tab icon.
+- **Logo emblem:** `logo.png` in the Home hero floats, tilts towards the cursor, has a light band sweeping over it and a glowing gold-purple-gold ring behind it (the `.emblem` rules at the bottom of `styles.css`). To change the logo, replace `logo.png` with a PNG that has a transparent background. The same file is the nav logo and the browser tab icon.
 - **Progress bar:** the gold-purple-gold bar at the top is `#prog`, scaled by scroll position.
 
 ## What changed in this version

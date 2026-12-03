@@ -41,7 +41,6 @@ code{background:var(--card2);padding:2px 6px;border-radius:3px}
 [data-p]{display:none}[data-p].on{display:block}
 .hero{position:relative;overflow:hidden;padding:110px 0 90px}
 .hero h1{font:600 clamp(3.4rem,11vw,8rem)/.95 var(--hd);margin:0 0 26px;letter-spacing:-.025em}
-.slash{position:absolute;right:12%;top:-10%;bottom:-10%;width:40px;transform:skewX(-18deg);background:linear-gradient(90deg,var(--gold) 0 6px,var(--pu) 6px 34px,var(--gold) 34px 40px)}
 .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));border-block:1px solid var(--ln);background:rgba(14,14,18,.85)}
 .metrics div{padding:22px 24px;border-right:1px solid var(--ln)}
 .metrics strong{display:block;font:700 2rem/1.1 var(--hd);color:var(--gold)}.metrics span{color:var(--mu);font-size:.9rem}
@@ -93,7 +92,6 @@ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' hei
 body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-size:300% 100%;background-position:var(--sx,0%) 0;
 background-image:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.05) 47%,rgba(212,175,55,.05) 50%,rgba(139,92,246,.04) 54%,transparent 66%)}
 #prog{position:fixed;top:0;left:0;right:0;height:5px;z-index:80;pointer-events:none;transform-origin:0 50%;transform:scaleX(var(--p,0));background:linear-gradient(180deg,var(--gold) 0 25%,var(--pu) 25% 75%,var(--gold) 75%)}
-#sparks{position:fixed;inset:0;width:100%;height:100%;z-index:70;pointer-events:none}
 /* liquid glass */
 .card,.logo{position:relative;border-radius:16px;border:1px solid rgba(255,255,255,.11);
 background:linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.015) 55%,rgba(255,255,255,.04));
@@ -111,7 +109,6 @@ a.link:hover,.logo:hover,.grid>.card:hover{transform:translateY(-4px)}
 .btn::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-120%);transition:transform .6s}.btn:hover::after{transform:translateX(120%)}
 .metrics{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.01));-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
 .hero h1{line-height:1.08;padding:.08em 0 .18em;margin-bottom:8px;background:linear-gradient(180deg,#fff 25%,#8a8a96);-webkit-background-clip:text;background-clip:text;color:transparent}
-.slash{transform:skewX(-18deg) translateY(calc(var(--sy,0)*.12px));box-shadow:0 0 70px rgba(212,175,55,.18)}
 .stage,.tw{border-radius:16px}.tw{background:rgba(14,14,18,.6);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}table{background:transparent}tbody tr:hover>*{background:rgba(255,255,255,.04)}
 .ini{border-radius:14px;background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.02));box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
 input,select,textarea{background:rgba(255,255,255,.05);border-radius:10px}
@@ -125,13 +122,13 @@ input,select,textarea{background:rgba(255,255,255,.05);border-radius:10px}
 /* ===== v3: logo emblem in the hero (replaces the old stripe) ===== */
 .hero .wrap{position:relative;z-index:1}
 .badge-img{height:36px;width:auto;display:block}
-.emblem{position:absolute;top:0;bottom:0;right:max(24px,calc((100vw - 1180px)/2 + 24px));width:min(34vw,440px);display:grid;place-items:center;pointer-events:none;animation:emblemIn 1.4s cubic-bezier(.2,.7,.2,1) both}
+.emblem{position:absolute;top:0;bottom:0;right:max(24px,calc((100vw - 1180px)/2 + 24px));width:min(30vw,400px);display:grid;place-items:center;pointer-events:none;animation:emblemIn 1.4s cubic-bezier(.2,.7,.2,1) both}
 @keyframes emblemIn{from{opacity:0;scale:.82;filter:blur(14px)}}
 /* slowly turning dial of gold-purple-gold tick marks behind the logo */
-.emblem .ring{position:absolute;width:135%;aspect-ratio:1;border-radius:50%;opacity:.55;animation:ringSpin 50s linear infinite;
-background:radial-gradient(circle,transparent 58%,var(--gold) 58% 58.8%,var(--pu) 58.8% 61.2%,var(--gold) 61.2% 62%,transparent 62%);
--webkit-mask:repeating-conic-gradient(#000 0 1.4deg,transparent 1.4deg 5deg);mask:repeating-conic-gradient(#000 0 1.4deg,transparent 1.4deg 5deg)}
-@keyframes ringSpin{to{transform:rotate(360deg)}}
+.emblem .ring{position:absolute;width:118%;aspect-ratio:1;border-radius:50%;animation:ringGlow 5s ease-in-out infinite;
+background:radial-gradient(circle closest-side,transparent 96%,var(--gold) 96% 96.8%,var(--pu) 96.8% 99.2%,var(--gold) 99.2% 100%);
+filter:drop-shadow(0 0 10px rgba(107,33,168,.6))}
+@keyframes ringGlow{50%{opacity:.55}}
 .emblem .tilt{position:relative;width:100%;animation:float 7s ease-in-out infinite;transition:transform .3s ease-out;
 transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(calc(var(--sy,0)*-.06px));
 filter:drop-shadow(0 0 26px rgba(107,33,168,.55)) drop-shadow(0 0 6px rgba(212,175,55,.25))}
