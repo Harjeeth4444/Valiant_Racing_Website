@@ -72,24 +72,24 @@ window.VALIANT = {
   metrics: [
     ["20 m", "Track sprint"],
     ["Ansys Fluent", "Aerodynamic CFD"],
-    ["Onshape", "Parametric CAD"],
+    ["Fusion 360", "Parametric CAD"],
     ["Peterborough", "United Kingdom"]
   ],
 
   links: [   // Home page cards: [page, title, text]
-    ["engineering.html", "Engineering", "From Onshape CAD to Ansys Fluent CFD to printed prototypes."],
+    ["engineering.html", "Engineering", "From Fusion CAD to Ansys Fluent CFD to printed and milled prototypes."],
     ["team.html", "The team", "Who we are and how we run the project."],
     ["sponsors.html", "Partner with us", "Put your brand on a race car, a pit display and a team kit."],
-    ["3d-preview.html", "3D preview", "Spin the car in your browser and load our latest model."],
+    ["3d-preview.html", "3D preview", "Spin the car in your browser or try our other models"],
     ["car-breakdown.html", "Car breakdown", "Scroll through the car from nose to livery."]
   ],
 
   about: {
-    intro: "STEM Racing (formerly F1 in Schools) is a Formula 1-endorsed STEM and enterprise challenge for students aged 9 to 19. Teams of three to six design, analyse, manufacture, test, brand and race a miniature F1-style car down a 20-metre track, while operating as a student-run motorsport company. Teams progress from Regional Finals to the UK National Finals and, for the best, the World Finals. Winning takes far more than a fast car.",
+    intro: "STEM Racing (formerly F1 in Schools) is a Formula 1-endorsed STEM and enterprise challenge for students aged 9 to 19. Teams of three to six design, analyse, manufacture, test, brand and race a miniature F1-style car down a 20-metre track, while operating as a student-run motorsport company. Teams progress from Regional Finals to the UK National Finals and, for the best, the World Finals. Here, winning takes far more than a fast car.",
     pillars: [  // [title, text]
       ["Engineering", "CAD and CAM, aerodynamic analysis, manufacturing quality, and compliance with the technical regulations."],
-      ["Enterprise", "Sponsorship, budgets, marketing and the return we deliver to partners."],
-      ["Project management", "Roles, milestones, risk and quality control across the whole team."],
+      ["Enterprise", "Sponsorship, budgets, marketing - the fuel that keeps our team running"],
+      ["Project management", "Roles, milestones, risk assessment and quality control across the whole team."],
       ["Brand identity", "A consistent look across car, pit display, team kit, portfolio and website."],
       ["Verbal presentation", "A timed pitch to a panel of judges, backed by our portfolio and pit display."]
     ]
@@ -97,10 +97,10 @@ window.VALIANT = {
 
   /* [D] TEAM PAGE */
   members: [   // add a member = add one line
-    { name: "Aprameya Ghosh", role: "Design & Graphic Manager", bio: "Leads the livery, pit display, portfolio layout and brand consistency." },
+    { name: "Aprameya Ghosh", role: "Design & Graphic Manager", bio: "Leads the livery, pit display, portfolio layout and brand consistency - as well as designing the car" },
     { name: "Harjeeth Singh", role: "Manufacturing Manager", bio: "Leads prototyping, machining and finishing of the race car." },
-    { name: "Lewis Wu", role: "Project Manager", bio: "Keeps milestones, risks and the whole team on schedule." },
-    { name: "Yusuf Adnan", role: "Finance & [add title]", bio: "Looks after budgets and sponsor finances." }   // TODO: finish this role title
+    { name: "Lewis Wu", role: "Project Manager", bio: "Keeps milestones, manages risks and keeps the whole team on schedule." },
+    { name: "Yusuf Adnan", role: "Finance & Marketing", bio: "Intricately manages budgets and sponsorship finances." }   // TODO: finish this role title
   ],
   ops: [   // [title, text]
     ["Microsoft Teams", "Daily coordination across engineering, enterprise and branding."],
@@ -113,11 +113,11 @@ window.VALIANT = {
   eng: {
     intro: "Our workflow runs end to end: model in CAD, test in simulation, prove it in physical parts, then show it to the world. Each revision feeds the next.",
     steps: [
-      { title: "Parametric CAD", tool: "Onshape", text: "Every part is modelled parametrically, so changing one dimension updates the whole assembly. Packaging comes from the STEM Racing technical regulations first, aerodynamics second.",
+      { title: "Parametric CAD", tool: "Fusion 360", text: "Every part is modelled parametrically, so changing one dimension updates the whole assembly. Packaging comes from the STEM Racing technical regulations first, aerodynamics second.",
         points: ["Regulation dimensions, clearances and wheel/axle housings", "Gas cartridge chamber geometry", "Mass tracked against regulation limits", "Cloud documents with full version history"] },
       { title: "Aerodynamic CFD", tool: "Ansys Fluent", text: "We test each revision in a virtual wind tunnel before cutting or printing anything.",
         points: ["Clean .step export with non-aero details removed and unit scaling checked", "Fluid domain: inlet 3 to 5 car lengths upstream, outlet 8 to 12 downstream, moving ground at race speed", "Body of influence around car and wake, inflation layers for skin friction and separation, Poly-Hexcore mesh checked for skewness and orthogonality", "Steady-state pressure-based RANS solver at race-representative airspeeds of roughly 20 to 25 m/s", "Tracked per revision: drag (Fd, Cd), downforce or lift (Fl, Cl), pressure contours, wall shear stress and wake slices"] },
-      { title: "Prototyping & manufacturing", tool: "OrcaSlicer, Elegoo Neptune 4 Plus, CNC", text: "Printed parts let us check fit, build test rigs and trial aero components quickly. The competition chassis is then machined and finished to regulation.",
+      { title: "Prototyping & manufacturing", tool: "OrcaSlicer, 3D Printers, CNC", text: "Printed parts let us check fit, build test rigs and trial aero components quickly. The competition chassis is then machined and finished to regulation.",
         points: ["Fast fit checks and component trials in print", "Wind-tunnel and test rig parts", "Precision chassis machining and surface finishing"] },
       { title: "3D visualisation", tool: "Blender, glTF (.glb)", text: "We shade the car in Blender with obsidian, gold and purple livery and export an optimised .glb for the 3D viewer on this site.", points: [] }
     ],
