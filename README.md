@@ -1,35 +1,44 @@
 # Valiant Racing website
 
-Plain HTML, CSS and JavaScript. No build step, no paid services.
+Plain HTML, CSS and JavaScript. No build step, no paid services. **Every file is in one folder** (no sub-folders), so deploying is just: put all of these files in the root of your host.
 
-## Where things are
-- `assets/js/data.js`  all text, team, sponsors, tiers and camera angles (edit this first)
-- `styles.css`  colours and fonts are variables at the top of the file
-- One page per file: `index.html`, `engineering.html`, `team.html`, `sponsors.html`, `3d-preview.html`, `car-breakdown.html`
-- `assets/js/<page>.js`  the content layout for each page (`home.js`, `team.js`, ...)
-- `assets/js/common.js`  nav bar, footer and the page list (add a new page there)
-- `assets/js/effects.js`  scroll animations, glass highlight and CNC sparks (delete its script tag to turn effects off)
-- `assets/js/studio.js`  the shared 3D viewer
-- `assets/sponsors/`  sponsor logos (transparent PNG or SVG)
-- `assets/models/`  your Blender `.glb`
+## How it fits together
+Each page (`team.html`, ...) is a thin shell. When it loads, it runs these scripts in order:
+1. `data.js`  your content (text, team, sponsors, tiers)
+2. `common.js`  builds the nav bar and footer, and holds the page list
+3. the page's own script (`team.js`, ...) that lays the content out
+4. `effects.js`  the animations (last, so it can animate everything built above)
 
-## Common edits
-- **Add a team member:** add one line to `members` in `data.js`.
-- **Add a sponsor:** put the logo in `assets/sponsors/`, then add a line to `sponsors` in `data.js`:
-  `{ name: "Acme Ltd", tier: "gold", logo: "assets/sponsors/acme.png", url: "https://acme.com" }`
-  Tiers: `title`, `gold`, `purple`, `inkind`. "Your logo here" slots disappear as each tier fills. Change `slots` to resize a tier.
-- **Fix Yusuf's role title:** search `TODO` in `data.js`.
-- **Enter CFD results:** replace the `TBC` cells in `eng.rows`.
+## Which file do I edit?
+| I want to... | Edit |
+|---|---|
+| Change any text, team member, contact email, sponsor, tier, CFD table, camera angle | `data.js` |
+| Change colours, fonts, glass, stripes | `styles.css` (colours are variables at the very top) |
+| Change how a page is laid out | that page's script: `home.js`, `engineering.js`, `team.js`, `sponsors.js` |
+| Add or rename a page in the menu and footer | the `PAGES` list in `common.js` |
+| Change the animations or turn them off | `effects.js` (or delete its `<script>` line from the HTML) |
+| Change the 3D car or lighting | `studio.js` (viewer and built-in car), `preview.js` and `breakdown.js` (page behaviour) |
 
-## Use your own car model
-1. In Blender: File > Export > glTF 2.0, format **glTF Binary (.glb)**, tick Apply Modifiers.
-2. Either open the **3D Preview** page and drag the `.glb` onto the viewport (works instantly, nothing is uploaded), or
-3. Save it as `assets/models/valiant-car.glb` so the site loads it for everyone. The viewer scales it, centres it and sits it on the track.
+## Common jobs
+- **Add a team member:** add one line to `members` in `data.js`. Fix Yusuf's title by searching for `TODO`.
+- **Add a sponsor:** put the logo file (transparent PNG or SVG) next to `index.html`, then add to `sponsors` in `data.js`:
+  `{ name: "Acme Ltd", tier: "gold", logo: "acme.png", url: "https://acme.com" }`
+  Tiers: `title`, `gold`, `purple`, `inkind`. "Your logo here" slots disappear as a tier fills. `slots` sets how many places a tier has.
+- **Add a page:** copy `team.html` to `news.html`, change `data-page` and the script name inside it, write `news.js`, and add one line to `PAGES` in `common.js`.
+- **Use your own car model:** export from Blender (File > Export > glTF 2.0 > glTF Binary .glb) and save it as `valiant-car.glb` next to `index.html`. Or drag a `.glb` onto the 3D Preview viewport to try it locally.
 
-## Preview locally
-Double-click `index.html` (the nav links to every other page) (needs internet for fonts, Three.js and GSAP). To test the auto-loaded model, run `python3 -m http.server` in this folder and open http://localhost:8000.
+## How the visual effects work (all in `styles.css` under "v2" and in `effects.js`)
+- **Carbon fibre:** a tiny woven SVG tile repeated on `body::before`, with a purple and gold glow. `body::after` is a light band whose position follows the scroll (`--sx`).
+- **Liquid glass:** `.card`, `.logo`, `.nav`, `.btn` use a translucent gradient, `backdrop-filter: blur`, and bright inner edges. A highlight follows the cursor (`--mx`, `--my`).
+- **Scroll reveals:** `effects.js` adds the class `rv` to elements, then `shown` when they scroll into view, which plays the `rvIn` animation. Nothing is hidden if JavaScript fails.
+- **CNC sparks:** one canvas (`#sparks`). `emit(x, y, count)` throws sparks. They stream from the hero stripe, burst at the end of each heading stripe and fly on button clicks.
+- **Progress bar:** the gold-purple-gold bar at the top is `#prog`, scaled by scroll position.
+
+## What changed in this version
+- **Fixed the cut-off text and squashed boxes.** The scroll-reveal class was called `in`, which clashed with the nav bar's own `.in` style (a fixed 64px-high flex row). Every revealed heading, card and stat inherited that. The reveal class is now `shown` and the nav class is `nav-in`.
+- **Fixed the clipped hero title.** Gradient text only paints inside its own box, so tall letters and the "g" were cut. The title now has padding.
+- **Flattened the folders.** All scripts and `styles.css` moved to the root, and `assets/` is gone. Paths changed: `assets/js/x.js` became `x.js`, and the model is `valiant-car.glb`.
 
 ## Deploy for free
-- **GitHub Pages:** push this folder to a repo, then Settings > Pages > Deploy from branch > `main` / root.
-- **Netlify:** drag the whole folder onto app.netlify.com/drop.
-- **Cloudflare Pages:** connect the repo, build command empty, output directory `/`.
+- **Cloudflare Pages / Netlify:** drag all the files (not the zip) into the upload box.
+- **GitHub Pages:** push the files to a repo, then Settings > Pages > Deploy from branch > `main` / root.
