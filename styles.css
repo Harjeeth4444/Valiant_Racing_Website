@@ -81,3 +81,43 @@ canvas{display:block;width:100%;height:100%}
 .step,.fcols{grid-template-columns:1fr}.slash{right:6%;opacity:.3}.hero{padding:70px 0 60px}
 .panel{align-items:flex-end;padding:0 16px 32px}.panel .card{max-width:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* ===== v2: real carbon weave, liquid glass, scroll motion ===== */
+@view-transition{navigation:auto}
+::selection{background:var(--pu);color:#fff}
+html{scrollbar-color:#3a3a44 #070709}
+body::before{opacity:1;background-color:#0a0a0c;background-position:0 0;background-size:auto,auto,12px 12px;
+background-image:radial-gradient(ellipse at 50% 0,rgba(107,33,168,.2),transparent 55%),radial-gradient(ellipse at 100% 100%,rgba(212,175,55,.08),transparent 50%),
+url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Cdefs%3E%3ClinearGradient id='h' x2='1'%3E%3Cstop offset='0' stop-color='%23232328'/%3E%3Cstop offset='.5' stop-color='%23060607'/%3E%3Cstop offset='1' stop-color='%231a1a1e'/%3E%3C/linearGradient%3E%3ClinearGradient id='v' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23232328'/%3E%3Cstop offset='.5' stop-color='%23060607'/%3E%3Cstop offset='1' stop-color='%231a1a1e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='6' height='6' fill='url(%23h)'/%3E%3Crect x='6' y='6' width='6' height='6' fill='url(%23h)'/%3E%3Crect x='6' width='6' height='6' fill='url(%23v)'/%3E%3Crect y='6' width='6' height='6' fill='url(%23v)'/%3E%3C/svg%3E")}
+/* light sheen that slides across the carbon as you scroll */
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-size:300% 100%;background-position:var(--sx,0%) 0;
+background-image:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.05) 47%,rgba(212,175,55,.05) 50%,rgba(139,92,246,.04) 54%,transparent 66%)}
+#prog{position:fixed;top:0;left:0;right:0;height:5px;z-index:80;pointer-events:none;transform-origin:0 50%;transform:scaleX(var(--p,0));background:linear-gradient(180deg,var(--gold) 0 25%,var(--pu) 25% 75%,var(--gold) 75%)}
+#sparks{position:fixed;inset:0;width:100%;height:100%;z-index:70;pointer-events:none}
+/* liquid glass */
+.card,.logo{position:relative;border-radius:16px;border:1px solid rgba(255,255,255,.11);
+background:linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.015) 55%,rgba(255,255,255,.04));
+-webkit-backdrop-filter:blur(18px) saturate(1.7);backdrop-filter:blur(18px) saturate(1.7);
+box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(0,0,0,.45),0 14px 34px -12px rgba(0,0,0,.7);
+transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .3s}
+.card::after,.logo::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,-20%),rgba(255,255,255,.13),transparent 60%)}
+.card:hover,.logo:hover{border-color:rgba(212,175,55,.45)}.card:hover::after,.logo:hover::after{opacity:1}
+a.link:hover,.logo:hover,.grid>.card:hover{transform:translateY(-4px)}
+.panel .card{background:linear-gradient(145deg,rgba(255,255,255,.1),rgba(14,14,18,.6))}.panel .card.on{border-color:var(--gold)}
+.nav{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(7,7,9,.55));-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);box-shadow:inset 0 -1px 0 rgba(255,255,255,.08)}
+#tabs a{border:0;border-radius:999px}#tabs a.on{color:#fff;background:rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.btn{position:relative;overflow:hidden;border-radius:999px;background:rgba(255,255,255,.05);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.btn.gold{background:linear-gradient(180deg,#ecce62,#b8962b);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 24px -8px rgba(212,175,55,.5)}
+.btn::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-120%);transition:transform .6s}.btn:hover::after{transform:translateX(120%)}
+.metrics{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.01));-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.hero h1{background:linear-gradient(180deg,#fff 25%,#8a8a96);-webkit-background-clip:text;background-clip:text;color:transparent}
+.slash{transform:skewX(-18deg) translateY(calc(var(--sy,0)*.12px));box-shadow:0 0 70px rgba(212,175,55,.18)}
+.stage,.tw{border-radius:16px}.tw{background:rgba(14,14,18,.6);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}table{background:transparent}tbody tr:hover>*{background:rgba(255,255,255,.04)}
+.ini{border-radius:14px;background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.02));box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+input,select,textarea{background:rgba(255,255,255,.05);border-radius:10px}
+#foot{background:rgba(5,5,7,.8);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+/* reveal on scroll (classes are added by effects.js, so nothing is hidden without JS) */
+.rv{opacity:0}.rv.in{opacity:1;animation:rvIn .85s cubic-bezier(.2,.7,.2,1) calc(var(--i,0)*70ms) backwards}
+@keyframes rvIn{from{opacity:0;transform:translateY(30px) scale(.98);filter:blur(6px)}}
+.h2.rv::after{width:0;transition:width 1s .35s cubic-bezier(.2,.7,.2,1)}.h2.rv.in::after{width:72px}
+@media(prefers-reduced-motion:reduce){#sparks{display:none}.rv{opacity:1}.rv.in{animation:none}}

@@ -4,10 +4,11 @@ Plain HTML, CSS and JavaScript. No build step, no paid services.
 
 ## Where things are
 - `assets/js/data.js`  all text, team, sponsors, tiers and camera angles (edit this first)
-- `assets/css/styles.css`  colours and fonts are variables at the top of the file
+- `styles.css`  colours and fonts are variables at the top of the file
 - One page per file: `index.html`, `engineering.html`, `team.html`, `sponsors.html`, `3d-preview.html`, `car-breakdown.html`
 - `assets/js/<page>.js`  the content layout for each page (`home.js`, `team.js`, ...)
 - `assets/js/common.js`  nav bar, footer and the page list (add a new page there)
+- `assets/js/effects.js`  scroll animations, glass highlight and CNC sparks (delete its script tag to turn effects off)
 - `assets/js/studio.js`  the shared 3D viewer
 - `assets/sponsors/`  sponsor logos (transparent PNG or SVG)
 - `assets/models/`  your Blender `.glb`
