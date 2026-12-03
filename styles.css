@@ -121,3 +121,26 @@ input,select,textarea{background:rgba(255,255,255,.05);border-radius:10px}
 @keyframes rvIn{from{opacity:0;transform:translateY(30px) scale(.98);filter:blur(6px)}}
 .h2.rv::after{width:0;transition:width 1s .35s cubic-bezier(.2,.7,.2,1)}.h2.rv.shown::after{width:72px}
 @media(prefers-reduced-motion:reduce){#sparks{display:none}.rv{opacity:1}.rv.shown{animation:none}}
+
+/* ===== v3: logo emblem in the hero (replaces the old stripe) ===== */
+.hero .wrap{position:relative;z-index:1}
+.badge-img{height:36px;width:auto;display:block}
+.emblem{position:absolute;top:0;bottom:0;right:max(24px,calc((100vw - 1180px)/2 + 24px));width:min(34vw,440px);display:grid;place-items:center;pointer-events:none;animation:emblemIn 1.4s cubic-bezier(.2,.7,.2,1) both}
+@keyframes emblemIn{from{opacity:0;scale:.82;filter:blur(14px)}}
+/* slowly turning dial of gold-purple-gold tick marks behind the logo */
+.emblem .ring{position:absolute;width:135%;aspect-ratio:1;border-radius:50%;opacity:.55;animation:ringSpin 50s linear infinite;
+background:radial-gradient(circle,transparent 58%,var(--gold) 58% 58.8%,var(--pu) 58.8% 61.2%,var(--gold) 61.2% 62%,transparent 62%);
+-webkit-mask:repeating-conic-gradient(#000 0 1.4deg,transparent 1.4deg 5deg);mask:repeating-conic-gradient(#000 0 1.4deg,transparent 1.4deg 5deg)}
+@keyframes ringSpin{to{transform:rotate(360deg)}}
+.emblem .tilt{position:relative;width:100%;animation:float 7s ease-in-out infinite;transition:transform .3s ease-out;
+transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(calc(var(--sy,0)*-.06px));
+filter:drop-shadow(0 0 26px rgba(107,33,168,.55)) drop-shadow(0 0 6px rgba(212,175,55,.25))}
+@keyframes float{50%{translate:0 -12px}}
+.emblem img{display:block;width:100%;height:auto}
+/* a band of light that sweeps across the logo shapes only */
+.emblem .shine{position:absolute;inset:0;opacity:.7;animation:shine 5s ease-in-out infinite;
+-webkit-mask:url(logo.png) center/contain no-repeat;mask:url(logo.png) center/contain no-repeat;
+background:linear-gradient(110deg,transparent 42%,rgba(255,255,255,.9) 50%,transparent 58%) 150% 0/250% 100% no-repeat}
+@keyframes shine{0%,35%{background-position:150% 0}85%,100%{background-position:-50% 0}}
+@media(max-width:760px){.emblem{width:62vw;right:-8vw;opacity:.35}}
+@media(prefers-reduced-motion:reduce){.emblem,.emblem *{animation:none!important}}

@@ -1,10 +1,12 @@
 # Valiant Racing website
 
+**To change any words on the website, open `text.js`.** It is the only file you need for text, and it has a contents list at the top (search for [A], [B], ... to jump to a section).
+
 Plain HTML, CSS and JavaScript. No build step, no paid services. **Every file is in one folder** (no sub-folders), so deploying is just: put all of these files in the root of your host.
 
 ## How it fits together
 Each page (`team.html`, ...) is a thin shell. When it loads, it runs these scripts in order:
-1. `data.js`  your content (text, team, sponsors, tiers)
+1. `text.js`  your content (text, team, sponsors, tiers)
 2. `common.js`  builds the nav bar and footer, and holds the page list
 3. the page's own script (`team.js`, ...) that lays the content out
 4. `effects.js`  the animations (last, so it can animate everything built above)
@@ -12,7 +14,7 @@ Each page (`team.html`, ...) is a thin shell. When it loads, it runs these scrip
 ## Which file do I edit?
 | I want to... | Edit |
 |---|---|
-| Change any text, team member, contact email, sponsor, tier, CFD table, camera angle | `data.js` |
+| Change any text, team member, contact email, sponsor, tier, CFD table, camera angle | `text.js` |
 | Change colours, fonts, glass, stripes | `styles.css` (colours are variables at the very top) |
 | Change how a page is laid out | that page's script: `home.js`, `engineering.js`, `team.js`, `sponsors.js` |
 | Add or rename a page in the menu and footer | the `PAGES` list in `common.js` |
@@ -20,8 +22,8 @@ Each page (`team.html`, ...) is a thin shell. When it loads, it runs these scrip
 | Change the 3D car or lighting | `studio.js` (viewer and built-in car), `preview.js` and `breakdown.js` (page behaviour) |
 
 ## Common jobs
-- **Add a team member:** add one line to `members` in `data.js`. Fix Yusuf's title by searching for `TODO`.
-- **Add a sponsor:** put the logo file (transparent PNG or SVG) next to `index.html`, then add to `sponsors` in `data.js`:
+- **Add a team member:** add one line to `members` in `text.js`. Fix Yusuf's title by searching for `TODO`.
+- **Add a sponsor:** put the logo file (transparent PNG or SVG) next to `index.html`, then add to `sponsors` in `text.js`:
   `{ name: "Acme Ltd", tier: "gold", logo: "acme.png", url: "https://acme.com" }`
   Tiers: `title`, `gold`, `purple`, `inkind`. "Your logo here" slots disappear as a tier fills. `slots` sets how many places a tier has.
 - **Add a page:** copy `team.html` to `news.html`, change `data-page` and the script name inside it, write `news.js`, and add one line to `PAGES` in `common.js`.
@@ -31,7 +33,8 @@ Each page (`team.html`, ...) is a thin shell. When it loads, it runs these scrip
 - **Carbon fibre:** a tiny woven SVG tile repeated on `body::before`, with a purple and gold glow. `body::after` is a light band whose position follows the scroll (`--sx`).
 - **Liquid glass:** `.card`, `.logo`, `.nav`, `.btn` use a translucent gradient, `backdrop-filter: blur`, and bright inner edges. A highlight follows the cursor (`--mx`, `--my`).
 - **Scroll reveals:** `effects.js` adds the class `rv` to elements, then `shown` when they scroll into view, which plays the `rvIn` animation. Nothing is hidden if JavaScript fails.
-- **CNC sparks:** one canvas (`#sparks`). `emit(x, y, count)` throws sparks. They stream from the hero stripe, burst at the end of each heading stripe and fly on button clicks.
+- **CNC sparks:** one canvas (`#sparks`). `emit(x, y, count)` throws sparks. They stream from the tip of the logo, burst at the end of each heading stripe and fly on button clicks.
+- **Logo emblem:** `logo.png` in the Home hero floats, tilts towards the cursor, has a light band sweeping over it and a turning dial behind it (the `.emblem` rules at the bottom of `styles.css`). To change the logo, replace `logo.png` with a PNG that has a transparent background. The same file is the nav logo and the browser tab icon.
 - **Progress bar:** the gold-purple-gold bar at the top is `#prog`, scaled by scroll position.
 
 ## What changed in this version

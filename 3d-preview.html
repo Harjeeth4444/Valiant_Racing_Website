@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>3D Preview | Valiant Racing</title>
 <meta name="description" content="Valiant Racing is the STEM Racing team at The King's (The Cathedral) School, Peterborough.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23070709'/%3E%3Cpath d='M5 7h6l5 14 5-14h6L19 27h-6z' fill='%23D4AF37'/%3E%3C/svg%3E">
+<link rel="icon" href="logo.png">
 <style>html,body{background:#070709;color:#F5F5F7;margin:0}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
@@ -13,7 +13,7 @@
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script defer src="data.js"></script>
+<script defer src="text.js"></script>
 <script defer src="common.js"></script>
 <script defer src="studio.js"></script>
 <script defer src="preview.js"></script>
@@ -23,17 +23,17 @@
 <header class="nav" id="nav"></header>
 <main id="main">
 <div class="wrap sec">
-  <h2 class="h2">3D preview</h2>
-  <p class="lede">Rotate, pan and zoom the car. Drop a Blender-exported <code>.glb</code> anywhere on the viewport to swap in our latest model.</p>
-  <div class="stage" id="stage"><canvas id="cv"></canvas><p class="msg">Loading 3D studio...</p><div class="drop">Drop a .glb file to load it</div></div>
+  <h2 class="h2" data-t="preview.heading">3D preview</h2>
+  <p class="lede" data-t="preview.lede">Rotate, pan and zoom the car. Drop a Blender-exported <code>.glb</code> anywhere on the viewport to swap in our latest model.</p>
+  <div class="stage" id="stage"><canvas id="cv"></canvas><p class="msg" data-t="preview.loading">Loading 3D studio...</p><div class="drop" data-t="preview.drop">Drop a .glb file to load it</div></div>
   <div class="bar">
-    <button class="btn sm on" data-view="full">Full car</button><button class="btn sm" data-view="wing">Front wing</button>
-    <button class="btn sm" data-view="halo">Sidepods &amp; halo</button><button class="btn sm" data-view="rear">Rear diffuser &amp; wing</button>
+    <button class="btn sm on" data-view="full" data-t="preview.full">Full car</button><button class="btn sm" data-view="wing" data-t="preview.wing">Front wing</button>
+    <button class="btn sm" data-view="halo" data-t="preview.halo">Sidepods &amp; halo</button><button class="btn sm" data-view="rear" data-t="preview.rear">Rear diffuser &amp; wing</button>
     <span class="sp"></span>
-    <button class="btn sm" id="wire">Wireframe</button><button class="btn sm" id="spin">Auto-rotate</button>
-    <label class="btn sm" for="glb">Load .glb</label><input id="glb" type="file" accept=".glb" hidden><button class="btn sm" id="reset">Built-in car</button>
+    <button class="btn sm" id="wire" data-t="preview.wire">Wireframe</button><button class="btn sm" id="spin" data-t="preview.spin">Auto-rotate</button>
+    <label class="btn sm" for="glb" data-t="preview.load">Load .glb</label><input id="glb" type="file" accept=".glb" hidden><button class="btn sm" id="reset" data-t="preview.builtin">Built-in car</button>
   </div>
-  <p class="mu" id="stat">Showing the built-in procedural car.</p>
+  <p class="mu" id="stat" data-t="preview.statusDefault">Showing the built-in procedural car.</p>
 </div></main>
 <footer id="foot"></footer>
 </body>

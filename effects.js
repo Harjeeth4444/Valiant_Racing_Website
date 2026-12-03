@@ -23,7 +23,7 @@ const cv = document.createElement("canvas"); cv.id = "sparks"; document.body.app
 const cx = cv.getContext("2d"); let w, h, P = [], on = false;
 const size = () => { const d = Math.min(devicePixelRatio, 2); w = innerWidth; h = innerHeight; cv.width = w * d; cv.height = h * d; cx.setTransform(d, 0, 0, d, 0, 0); };
 size(); addEventListener("resize", size);
-const slash = document.querySelector(".slash");   // the hero stripe is the "cutting tool"
+const slash = document.querySelector(".emblem .tilt");   // sparks fly from the tip of the logo, like a CNC cut
 function emit(x, y, n, dir = -.9, spread = 1.2, spd = 1) {
   for (let i = 0; i < n && P.length < 500; i++) { const a = dir + (Math.random() - .5) * spread, s = (2 + Math.random() * 6) * spd;
     P.push({ x, y, px: x, py: y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, l: 0, m: 30 + Math.random() * 50 }); }
@@ -32,7 +32,7 @@ function emit(x, y, n, dir = -.9, spread = 1.2, spd = 1) {
 function loop() {
   cx.clearRect(0, 0, w, h); cx.globalCompositeOperation = "lighter"; cx.lineCap = "round";
   let live = false;
-  if (slash) { const r = slash.getBoundingClientRect(); if (r.bottom > 0 && r.top < h) { live = true; if (Math.random() < .85) emit(r.left + r.width / 2, r.top + r.height * .6, 2); } }
+  if (slash) { const r = slash.getBoundingClientRect(); if (r.bottom > 0 && r.top < h) { live = true; if (Math.random() < .85) emit(r.left + r.width / 2, r.top + r.height * .96, 2, Math.random() < .5 ? -.9 : -2.24, 1.1); } }
   P = P.filter(p => {
     p.px = p.x; p.py = p.y; p.vy += .16; p.vx *= .992; p.x += p.vx; p.y += p.vy;
     if (++p.l > p.m) return false;
@@ -45,6 +45,14 @@ function loop() {
 document.addEventListener("click", e => { if (e.target.closest(".btn")) emit(e.clientX, e.clientY, 18, -1.57, 3.2, .8); });
 addEventListener("scroll", () => { if (slash && !on) { on = true; requestAnimationFrame(loop); } }, { passive: true });
 if (slash) { on = true; requestAnimationFrame(loop); }
+
+/* logo emblem: tilts towards the cursor (the float, glow and shine are CSS) */
+const em = document.querySelector(".emblem");
+if (em) addEventListener("pointermove", e => {
+  const r = em.getBoundingClientRect();
+  em.style.setProperty("--rx", (-(e.clientY - r.top - r.height / 2) / innerHeight * 16) + "deg");
+  em.style.setProperty("--ry", ((e.clientX - r.left - r.width / 2) / innerWidth * 22) + "deg");
+}, { passive: true });
 
 /* reveal on scroll, with a spark burst when each heading's stripe finishes drawing */
 const io = new IntersectionObserver(es => es.forEach(x => {
