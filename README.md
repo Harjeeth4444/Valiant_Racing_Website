@@ -23,9 +23,8 @@ Each page (`team.html`, ...) is a thin shell. When it loads, it runs these scrip
 
 ## Common jobs
 - **Add a team member:** add one line to `members` in `text.js`. Fix Yusuf's title by searching for `TODO`.
-- **Add a sponsor:** put the logo file (transparent PNG or SVG) next to `index.html`, then add to `sponsors` in `text.js`:
-  `{ name: "Acme Ltd", tier: "gold", logo: "acme.png", url: "https://acme.com" }`
-  Tiers: `title`, `gold`, `purple`, `inkind`. "Your logo here" slots disappear as a tier fills. `slots` sets how many places a tier has.
+- **Add a sponsor (automatic, nothing to run):** in the `sponsors/` folder, add a logo named with the next free number (`1.png`, `2.png`, `3.png` ... any of png, jpg, jpeg, webp, svg, gif) and a text file with the **same number** (`1.txt`, `2.txt` ...). Copy the lines from `sponsors/_TEMPLATE.txt` into the txt file. Upload the site and the logo appears in the right tier on the Sponsors page and the Home page. Higher tiers get bigger logos, tiers with no sponsors are hidden, and there are no placeholders. Tiers: `supporter`, `elite-supporter`, `co-sponsor`, `elite-sponsor`. Gaps in the numbering are fine up to 7 in a row. This needs the live site (or a local web server), because browsers block reading files when you double-click `index.html`.
+- **Change tier names, prices or perks:** `tiers` in `text.js`. **Change social links:** `social` in `text.js`.
 - **Add a page:** copy `team.html` to `news.html`, change `data-page` and the script name inside it, write `news.js`, and add one line to `PAGES` in `common.js`.
 - **Use your own car model:** export from Blender (File > Export > glTF 2.0 > glTF Binary .glb) and save it as `valiant-car.glb` next to `index.html`. Or drag a `.glb` onto the 3D Preview viewport to try it locally.
 

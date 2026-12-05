@@ -141,3 +141,10 @@ background:linear-gradient(110deg,transparent 42%,rgba(255,255,255,.9) 50%,trans
 @keyframes shine{0%,35%{background-position:150% 0}85%,100%{background-position:-50% 0}}
 @media(max-width:760px){.emblem{width:62vw;right:-8vw;opacity:.35}}
 @media(prefers-reduced-motion:reduce){.emblem,.emblem *{animation:none!important}}
+
+/* ===== v4: sponsor tiers, partner wall, social footer ===== */
+.price{font:600 1.8rem var(--hd);color:var(--gold);margin-bottom:12px}
+.logos{display:flex;flex-wrap:wrap;gap:14px}
+.logos .logo{flex:0 1 var(--w,180px);min-height:calc(var(--w,180px)*.5)}
+.logos .logo img{max-height:calc(var(--w,180px)*.36)}
+@media(min-width:761px){.fcols{grid-template-columns:2fr 1fr 2fr 1.6fr}}

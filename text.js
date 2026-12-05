@@ -8,7 +8,7 @@
      [C] HOME PAGE             stats, cards, "What is STEM Racing?"
      [D] TEAM PAGE             members, how we work
      [E] ENGINEERING PAGE      workflow steps, results table
-     [F] SPONSORS PAGE         intro, tiers, SPONSOR LIST (add new sponsors here)
+     [F] SPONSORS PAGE         intro, tiers and prices (logos go in the /sponsors/ folder as 1.png + 1.txt, 2.png + 2.txt, ...)
      [G] 3D PREVIEW & CAR BREAKDOWN   camera angles, scroll panel text
    Words can contain simple HTML such as <b>bold</b> or <code>code</code>.
    ================================================================ */
@@ -20,14 +20,14 @@ window.VALIANT = {
     titles: { home: "Home", engineering: "Engineering", team: "Team", sponsors: "Sponsors", "3d": "3D Preview", breakdown: "Car Breakdown" },   // browser tab: "<title> | Valiant Racing"
     copy: ["Copy", "Copied"],       // copy-email buttons
     copyPrompt: "Copy this email:",
-    footer: { pages: "Pages", contact: "Contact", fine: "Valiant Racing is a student team competing in STEM Racing UK. STEM Racing, F1 and related marks belong to their respective owners." },
-    home: { cta1: "Explore the car in 3D", cta2: "Partner with us", aboutHeading: "What is STEM Racing?", exploreHeading: "Explore", logoAlt: "Valiant Racing logo" },
+    footer: { follow: "Follow us", pages: "Pages", contact: "Contact", fine: "Valiant Racing is a student team competing in STEM Racing UK. STEM Racing, F1 and related marks belong to their respective owners." },
+    home: { cta1: "Explore the car in 3D", cta2: "Partner with us", aboutHeading: "What is STEM Racing?", exploreHeading: "Explore", partnersHeading: "Our partners", logoAlt: "Valiant Racing logo" },
     engineering: { heading: "Engineering", trackerHeading: "Design iteration tracker" },
     /* [B] TEAM NAME, SCHOOL & CONTACT EMAILS */
   team: { heading: "Our team", opsHeading: "How we run the project", contactHeading: "Contact us", mainLabel: "Main", altLabel: "Alternative" },
     sponsors: {
-      heading: "Sponsor Valiant Racing", tiersHeading: "Sponsorship tiers", onePlace: "place available", manyPlaces: "places available",
-      enquireBtn: "Enquire about this tier", partnersHeading: "Our partners", emptySlot: "Your logo here",
+      heading: "Sponsor Valiant Racing", tiersHeading: "Sponsorship tiers", 
+      enquireBtn: "Enquire about this tier", partnersHeading: "Our partners",
       formHeading: "Start a conversation", labelName: "Your name", labelOrg: "Organisation", labelTier: "Tier", labelMsg: "Message",
       msgPlaceholder: "Tell us about your business and what you would like from a partnership.",
       draftBtn: "Open email draft", copyPrefix: "Copy",
@@ -49,6 +49,7 @@ window.VALIANT = {
       showingModel: "Showing {file}",
       failed: "The 3D viewer could not start (it needs WebGL and an internet connection for its libraries). The rest of the site works normally."
     },
+    notFound: { heading: "Page not found", text: "That page does not exist. Head back to the home page.", button: "Back to home" },
     breakdown: { heading: "Car breakdown", lede: "Keep scrolling. The camera moves from the nose to the full livery." }
   },
 
@@ -68,28 +69,33 @@ window.VALIANT = {
   // (needs a web server or hosting; see README). Leave "" to use the built-in car.
   model: "valiant-car.glb",
 
+  social: [   // footer links
+    { name: "YouTube", handle: "Valiant Racing STEM", url: "https://www.youtube.com/channel/UCKyFZtGq4P0wZJ3lv0mVkJg" },
+    { name: "Instagram", handle: "@valiant.racing.stem", url: "https://www.instagram.com/valiant.racing.stem/" }
+  ],
+
   /* [C] HOME PAGE */
   metrics: [
     ["20 m", "Track sprint"],
     ["Ansys Fluent", "Aerodynamic CFD"],
-    ["Fusion 360", "Parametric CAD"],
+    ["Onshape", "Parametric CAD"],
     ["Peterborough", "United Kingdom"]
   ],
 
   links: [   // Home page cards: [page, title, text]
-    ["engineering.html", "Engineering", "From Fusion CAD to Ansys Fluent CFD to printed and milled prototypes."],
+    ["engineering.html", "Engineering", "From Onshape CAD to Ansys Fluent CFD to printed prototypes."],
     ["team.html", "The team", "Who we are and how we run the project."],
     ["sponsors.html", "Partner with us", "Put your brand on a race car, a pit display and a team kit."],
-    ["3d-preview.html", "3D preview", "Spin the car in your browser or try our other models"],
+    ["3d-preview.html", "3D preview", "Spin the car in your browser and load our latest model."],
     ["car-breakdown.html", "Car breakdown", "Scroll through the car from nose to livery."]
   ],
 
   about: {
-    intro: "STEM Racing (formerly F1 in Schools) is a Formula 1-endorsed STEM and enterprise challenge for students aged 9 to 19. Teams of three to six design, analyse, manufacture, test, brand and race a miniature F1-style car down a 20-metre track, while operating as a student-run motorsport company. Teams progress from Regional Finals to the UK National Finals and, for the best, the World Finals. Here, winning takes far more than a fast car.",
+    intro: "STEM Racing (formerly F1 in Schools) is a Formula 1-endorsed STEM and enterprise challenge for students aged 9 to 19. Teams of three to six design, analyse, manufacture, test, brand and race a miniature F1-style car down a 20-metre track, while operating as a student-run motorsport company. Teams progress from Regional Finals to the UK National Finals and, for the best, the World Finals. Winning takes far more than a fast car.",
     pillars: [  // [title, text]
       ["Engineering", "CAD and CAM, aerodynamic analysis, manufacturing quality, and compliance with the technical regulations."],
-      ["Enterprise", "Sponsorship, budgets, marketing - the fuel that keeps our team running"],
-      ["Project management", "Roles, milestones, risk assessment and quality control across the whole team."],
+      ["Enterprise", "Sponsorship, budgets, marketing and the return we deliver to partners."],
+      ["Project management", "Roles, milestones, risk and quality control across the whole team."],
       ["Brand identity", "A consistent look across car, pit display, team kit, portfolio and website."],
       ["Verbal presentation", "A timed pitch to a panel of judges, backed by our portfolio and pit display."]
     ]
@@ -97,10 +103,10 @@ window.VALIANT = {
 
   /* [D] TEAM PAGE */
   members: [   // add a member = add one line
-    { name: "Aprameya Ghosh", role: "Design & Graphic Manager", bio: "Leads the livery, pit display, portfolio layout and brand consistency - as well as designing the car" },
+    { name: "Aprameya Ghosh", role: "Design & Graphic Manager", bio: "Leads the livery, pit display, portfolio layout and brand consistency." },
     { name: "Harjeeth Singh", role: "Manufacturing Manager", bio: "Leads prototyping, machining and finishing of the race car." },
-    { name: "Lewis Wu", role: "Project Manager", bio: "Keeps milestones, manages risks and keeps the whole team on schedule." },
-    { name: "Yusuf Adnan", role: "Finance & Marketing", bio: "Intricately manages budgets and sponsorship finances." }   // TODO: finish this role title
+    { name: "Lewis Wu", role: "Project Manager", bio: "Keeps milestones, risks and the whole team on schedule." },
+    { name: "Yusuf Adnan", role: "Finance & [add title]", bio: "Looks after budgets and sponsor finances." }   // TODO: finish this role title
   ],
   ops: [   // [title, text]
     ["Microsoft Teams", "Daily coordination across engineering, enterprise and branding."],
@@ -113,11 +119,11 @@ window.VALIANT = {
   eng: {
     intro: "Our workflow runs end to end: model in CAD, test in simulation, prove it in physical parts, then show it to the world. Each revision feeds the next.",
     steps: [
-      { title: "Parametric CAD", tool: "Fusion 360", text: "Every part is modelled parametrically, so changing one dimension updates the whole assembly. Packaging comes from the STEM Racing technical regulations first, aerodynamics second.",
+      { title: "Parametric CAD", tool: "Onshape", text: "Every part is modelled parametrically, so changing one dimension updates the whole assembly. Packaging comes from the STEM Racing technical regulations first, aerodynamics second.",
         points: ["Regulation dimensions, clearances and wheel/axle housings", "Gas cartridge chamber geometry", "Mass tracked against regulation limits", "Cloud documents with full version history"] },
       { title: "Aerodynamic CFD", tool: "Ansys Fluent", text: "We test each revision in a virtual wind tunnel before cutting or printing anything.",
         points: ["Clean .step export with non-aero details removed and unit scaling checked", "Fluid domain: inlet 3 to 5 car lengths upstream, outlet 8 to 12 downstream, moving ground at race speed", "Body of influence around car and wake, inflation layers for skin friction and separation, Poly-Hexcore mesh checked for skewness and orthogonality", "Steady-state pressure-based RANS solver at race-representative airspeeds of roughly 20 to 25 m/s", "Tracked per revision: drag (Fd, Cd), downforce or lift (Fl, Cl), pressure contours, wall shear stress and wake slices"] },
-      { title: "Prototyping & manufacturing", tool: "OrcaSlicer, 3D Printers, CNC", text: "Printed parts let us check fit, build test rigs and trial aero components quickly. The competition chassis is then machined and finished to regulation.",
+      { title: "Prototyping & manufacturing", tool: "OrcaSlicer, Elegoo Neptune 4 Plus, CNC", text: "Printed parts let us check fit, build test rigs and trial aero components quickly. The competition chassis is then machined and finished to regulation.",
         points: ["Fast fit checks and component trials in print", "Wind-tunnel and test rig parts", "Precision chassis machining and surface finishing"] },
       { title: "3D visualisation", tool: "Blender, glTF (.glb)", text: "We shade the car in Blender with obsidian, gold and purple livery and export an optimised .glb for the 3D viewer on this site.", points: [] }
     ],
@@ -141,18 +147,15 @@ window.VALIANT = {
       ["Online", "A place on this website's partner wall plus features in our social media campaign."]
     ]
   },
-  // slots = places in that tier. Perks are shown on the tier card.
+  // Sponsorship tiers, highest first. Keep each "id" as it is (the /sponsors/ txt files use it).
   tiers: [
-    { id: "title", name: "Title Partner", slots: 1, perks: ["Primary logo on car livery and pit backdrop", "Largest logo on apparel and top billing on the website", "Named in our verbal presentation", "Dedicated social media features"] },
-    { id: "gold", name: "Gold Engineering Partner", slots: 3, perks: ["Logo on car livery and pit display", "Logo on apparel", "Featured on the website with a link", "Social media thank-you and updates"] },
-    { id: "purple", name: "Purple Track Partner", slots: 5, perks: ["Logo on pit display and apparel", "Logo and link on the website partner wall", "Social media thank-you"] },
-    { id: "inkind", name: "In-Kind Technical Partner", slots: 4, perks: ["For local manufacturers, 3D printing and materials suppliers, and apparel printers", "Logo on pit display and website", "Credit in our engineering portfolio"] }
+    { id: "elite-sponsor", name: "Elite Sponsor", price: "£300 to £500", perks: ["Everything in Co-Sponsor, plus:", "Your logo on the race car livery", "Largest logo size on our partner wall", "Named in our verbal presentation to the judges", "Dedicated social media feature"] },
+    { id: "co-sponsor", name: "Co-Sponsor", price: "£240 to £300", perks: ["Everything in Elite Supporter, plus:", "Your logo on our team apparel", "Featured in a social media post"] },
+    { id: "elite-supporter", name: "Elite Supporter", price: "£100 to £240", perks: ["Everything in Supporter, plus:", "Your logo on our pit display", "Your logo links to your website"] },
+    { id: "supporter", name: "Supporter", price: "£50 to £100", perks: ["Your logo on our website partner wall", "A thank-you on our social media"] }
   ],
-  // ADD SPONSORS HERE. Put logo files (transparent PNG or SVG) in the same folder as index.html.
-  // tier is one of: title, gold, purple, inkind
-  sponsors: [
-    // { name: "Example Ltd", tier: "gold", logo: "example.png", url: "https://example.com" },
-  ],
+  tiersNote: "Can you help with materials, 3D printing, machining or apparel printing instead? Get in touch, we welcome in-kind support too.",
+  // SPONSOR LOGOS ARE NOT ADDED HERE. Put a numbered logo and a numbered .txt in the /sponsors/ folder (1.png + 1.txt, 2.png + 2.txt ...). See sponsors/_TEMPLATE.txt.
 
   /* [G] 3D PREVIEW & CAR BREAKDOWN */
   views: {   // p = camera position, t = look-at point
