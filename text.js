@@ -149,9 +149,9 @@ window.VALIANT = {
   },
   // Sponsorship tiers, highest first. Keep each "id" as it is (the /sponsors/ txt files use it).
   tiers: [
-    { id: "elite-sponsor", name: "Elite Sponsor", price: "£300 to £500", perks: ["Everything in Co-Sponsor, plus:", "Your logo on the race car livery", "Largest logo size on our partner wall", "Named in our verbal presentation to the judges", "Dedicated social media feature"] },
-    { id: "co-sponsor", name: "Co-Sponsor", price: "£240 to £300", perks: ["Everything in Elite Supporter, plus:", "Your logo on our team apparel", "Featured in a social media post"] },
-    { id: "elite-supporter", name: "Elite Supporter", price: "£100 to £240", perks: ["Everything in Supporter, plus:", "Your logo on our pit display", "Your logo links to your website"] },
+    { id: "elite-sponsor", name: "Championship Partner", price: "£300 to £500", perks: ["Everything in Gold Partner, plus:", "Your logo on the race car livery", "Largest logo size on our partner wall", "Named in our verbal presentation to the judges", "Dedicated social media feature"] },
+    { id: "co-sponsor", name: "Gold Partner", price: "£240 to £300", perks: ["Everything in Silver Partner, plus:", "Your logo on our team apparel", "Featured in a social media post"] },
+    { id: "elite-supporter", name: "Silver Partner", price: "£100 to £240", perks: ["Everything in Supporter, plus:", "Your logo on our pit display", "Your logo links to your website"] },
     { id: "supporter", name: "Supporter", price: "£50 to £100", perks: ["Your logo on our website partner wall", "A thank-you on our social media"] }
   ],
   tiersNote: "Can you help with materials, 3D printing, machining or apparel printing instead? Get in touch, we welcome in-kind support too.",
